@@ -1,0 +1,68 @@
+---
+import ProductImage from './ProductImage.astro';
+import Icon from './Icon.astro';
+import { messages, waLink } from '../lib/whatsapp.ts';
+
+const intents = [
+  {
+    id: 'personal',
+    href: '#catalogo',
+    img: 'mate',
+    kicker: 'Por unidad',
+    title: 'Un producto con tu diseño',
+    text: 'Remeras, tazas, mates y más. Elegí talle, cantidad y diseño en la ficha.',
+    cta: 'Ver catálogo',
+  },
+  {
+    id: 'empresa',
+    href: '#catalogo',
+    img: 'chomba',
+    kicker: 'Por cantidad',
+    title: 'Para tu empresa o equipo',
+    text: 'Compra mayorista. Sumá varios productos con + y pedí una sola cotización.',
+    cta: 'Armar cotización',
+  },
+  {
+    id: 'evento',
+    href: '#stand',
+    img: 'gorra-trucker',
+    kicker: 'Stand creativo',
+    title: 'Souvenirs para tu evento',
+    text: 'Tus invitados personalizan productos en el momento.',
+    cta: 'Conocer el stand',
+  },
+];
+---
+
+<section class="intents" id="buscar" aria-labelledby="intents-title">
+  <div class="intents-inner">
+    <header class="intents-head">
+      <p class="kicker kicker--dark">Empezá por acá</p>
+      <h2 id="intents-title" class="intents-title">¿Qué estás buscando?</h2>
+    </header>
+    <ul class="intent-list" role="list">
+      {
+        intents.map((it) => (
+          <li>
+            <a class="intent" href={it.href} data-intent={it.id}>
+              <span class="intent-media">
+                <ProductImage id={it.img} alt="" widths={[120, 200, 320]} sizes="(min-width: 900px) 220px, 96px" />
+              </span>
+              <span class="intent-body">
+                <span class="intent-kicker">{it.kicker}</span>
+                <span class="intent-title">{it.title}</span>
+                <span class="intent-text">{it.text}</span>
+                <span class="intent-cta">
+                  {it.cta} <Icon name="arrow" size={18} />
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="intents-foot">
+      ¿Preferís contarlo directo? <a class="text-link" href={waLink(messages.empresa)} target="_blank" rel="noopener">Escribinos para cotizar tu pedido</a>
+    </p>
+  </div>
+</section>

@@ -1,0 +1,85 @@
+---
+import Icon from './Icon.astro';
+import PurposeField from './PurposeField.astro';
+import { contact } from '../data/contact.ts';
+---
+
+<dialog class="sheet sheet--quote" id="quote-dialog" aria-labelledby="quote-title">
+  <div class="sheet-grip" data-grip aria-hidden="true"><span></span></div>
+  <div class="sheet-head">
+    <h2 id="quote-title" class="sheet-title">Mi consulta <span class="count count--lg" data-quote-count>0</span></h2>
+    <button type="button" class="icon-btn" data-close-dialog aria-label="Cerrar mi consulta">
+      <Icon name="close" />
+    </button>
+  </div>
+  <p class="sr-only" aria-live="polite" data-quote-status></p>
+
+  <div class="sheet-scroll">
+    <div class="quote-empty" data-quote-empty>
+      <div class="quote-empty-art" aria-hidden="true"><Icon name="sparkle" size={56} /></div>
+      <p class="quote-empty-title">Todavía no agregaste productos</p>
+      <p>Tocá <strong>+</strong> en las fichas para combinar varios productos en una sola consulta.</p>
+      <button type="button" class="btn btn-dark" data-go-catalog>Ver catálogo <Icon name="arrow" size={20} /></button>
+    </div>
+
+    <div data-quote-full hidden>
+      <p class="quote-help">Ajustá las cantidades aproximadas. Lo que no elegiste te lo consultamos por WhatsApp.</p>
+      <ul role="list" class="quote-list" data-quote-list></ul>
+
+      <div class="quote-fields">
+        <PurposeField name="quote-purpose" />
+      </div>
+
+      <label class="field-label" for="quote-note">Observación <span class="field-opt">(opcional)</span></label>
+      <textarea class="input" id="quote-note" rows="2" maxlength="500" placeholder="Fecha en que lo necesitás, colores, logo…"></textarea>
+
+      <details class="before" open>
+        <summary>Antes de enviar</summary>
+        <ul role="list">
+          <li>Hay más opciones de modelos y colores: te las pasamos por WhatsApp.</li>
+          <li>Si no tenés diseño, te ofrecemos dos propuestas iniciales y hasta dos instancias de modificaciones sin cargo.</li>
+          <li>El diseño desde cero lleva seña previa, y los renders se envían una vez recibida la seña.</li>
+          <li>A partir del 2XL es talle especial y tiene un costo diferente.</li>
+        </ul>
+        <a class="text-link text-link--sm" href="#aclaraciones" data-close-to>Ver todas las aclaraciones</a>
+      </details>
+
+      <div class="preview">
+        <div class="preview-head">
+          <span class="preview-to"><Icon name="whatsapp" size={18} /> Mensaje para {contact.firstName}</span>
+        </div>
+        <p class="preview-bubble" data-quote-preview></p>
+      </div>
+      <div data-quote-long hidden class="quote-long">
+        <p>Tu consulta es larga para abrirla ya escrita. Copiala, abrí WhatsApp y pegala en el chat.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-actions" data-quote-actions hidden>
+    <button type="button" class="btn btn-outline" data-quote-copy><Icon name="copy" size={20} /> <span>Copiar</span></button>
+    <a class="btn btn-lime" data-quote-send href={`https://wa.me/${contact.whatsappNumber}`} target="_blank" rel="noopener">
+      <Icon name="whatsapp" size={20} /> <span data-quote-send-label>Pedir cotización</span>
+    </a>
+  </div>
+</dialog>
+
+<template id="quote-row">
+  <li class="quote-item">
+    <div class="quote-thumb"></div>
+    <div class="quote-info">
+      <span class="quote-name"></span>
+      <span class="quote-opts"></span>
+      <span class="quote-pending"></span>
+      <div class="quote-row-actions">
+        <div class="stepper">
+          <button type="button" data-step="-1"><Icon name="minus" size={18} /></button>
+          <input type="number" min="1" max="9999" inputmode="numeric" />
+          <button type="button" data-step="1"><Icon name="plus" size={18} /></button>
+        </div>
+        <button type="button" class="mini-btn" data-edit><Icon name="edit" size={16} /> Editar</button>
+        <button type="button" class="mini-btn" data-remove><Icon name="trash" size={16} /> Quitar</button>
+      </div>
+    </div>
+  </li>
+</template>

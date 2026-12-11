@@ -1,0 +1,70 @@
+---
+import Icon from './Icon.astro';
+import { clarifications, steps } from '../data/info.ts';
+---
+
+<section class="how" id="como-pedir" aria-labelledby="how-title">
+  <div class="how-inner">
+    <header class="section-head">
+      <p class="kicker">Antes de pedir presupuesto</p>
+      <h2 id="how-title" class="section-title">Cómo <em>pedir</em></h2>
+      <p class="section-sub">Todo se coordina por WhatsApp, sin formularios. Trabajamos por unidad (minorista) y por cantidad (mayorista).</p>
+    </header>
+
+    <div class="rail rail--steps" data-rail aria-roledescription="carrusel" aria-label="Pasos para personalizar">
+      <div class="rail-head rail-head--end js-only">
+        <div class="rail-controls">
+          <button type="button" class="icon-btn icon-btn--light" data-rail-prev aria-label="Paso anterior">
+            <Icon name="left" />
+          </button>
+          <button type="button" class="icon-btn icon-btn--light" data-rail-next aria-label="Paso siguiente">
+            <Icon name="right" />
+          </button>
+        </div>
+      </div>
+      <ol class="rail-track steps" data-rail-track tabindex="0" aria-label="Pasos, deslizá para ver más">
+        {
+          steps.map((s) => (
+            <li class="step">
+              <span class="step-n">{s.n}</span>
+              <h3 class="step-title">{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="rail-progress rail-progress--light js-only" aria-hidden="true"><span data-rail-bar></span></div>
+    </div>
+
+    <div class="clar">
+      <h3 class="clar-title" id="aclaraciones">Algunas <em>aclaraciones*</em></h3>
+      <div class="clar-groups">
+        {
+          clarifications.map((g) => (
+            <div class="clar-group">
+              <h4 class="tag tag--light">
+                <span class="tag-mark" aria-hidden="true" />
+                {g.group}
+              </h4>
+              {g.items.map((item) => (
+                <details class="acc">
+                  <summary>
+                    <span>{item.title}</span>
+                    <span class="acc-icon" aria-hidden="true">
+                      <Icon name="plus" size={20} />
+                    </span>
+                  </summary>
+                  <div class="acc-body">
+                    {item.paragraphs.map((p) => (
+                      <p>{p}</p>
+                    ))}
+                  </div>
+                </details>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

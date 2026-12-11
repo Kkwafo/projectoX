@@ -1,0 +1,72 @@
+---
+import ProductImage from './ProductImage.astro';
+import Icon from './Icon.astro';
+import { products } from '../data/catalog.ts';
+import { stand } from '../data/info.ts';
+import { messages, waLink } from '../lib/whatsapp.ts';
+
+// Los productos que muestra la página 8 del PDF junto al stand.
+const standIds = ['gorra-trucker', 'bolsa-lienzo', 'almohadon', 'tote-bag', 'remera-algodon'];
+const standProducts = standIds.map((id) => products.find((p) => p.id === id)!);
+---
+
+<section class="stand" id="stand" aria-labelledby="stand-title">
+  <div class="stand-wash" aria-hidden="true"></div>
+  <div class="stand-inner">
+    <div class="stand-head">
+      <p class="kicker kicker--dark">{stand.kicker}</p>
+      <h2 id="stand-title" class="stand-title">
+        <span>Stand</span>
+        <span>creativo</span>
+      </h2>
+    </div>
+
+    <div class="stand-art">
+      <ProductImage
+        id="stand-souvenirs"
+        alt="Souvenirs para personalizar en el stand: gorra, bolsa, almohadón, tote bag y remera"
+        widths={[480, 800, 1200, 1600]}
+        sizes="(min-width: 1200px) 760px, (min-width: 900px) 58vw, 100vw"
+      />
+    </div>
+
+    <div class="stand-copy">
+      <p class="stand-lead">{stand.lead}</p>
+      <p class="stand-body">
+        <strong>Personalizá productos en el momento</strong> y que tus invitados recuerden tu evento para siempre!
+      </p>
+      <a class="btn btn-dark btn-lg" href={waLink(messages.stand)} target="_blank" rel="noopener" data-magnetic>
+        <Icon name="whatsapp" size={20} /> Consultar por mi evento
+      </a>
+      <p class="stand-hint">Te preparamos el mensaje para que completes fecha, localidad y cantidad aproximada de invitados.</p>
+    </div>
+  </div>
+
+  <div class="rail" data-rail aria-roledescription="carrusel" aria-labelledby="stand-rail-title">
+    <div class="rail-head">
+      <h3 id="stand-rail-title" class="rail-title">Para personalizar en el stand</h3>
+      <div class="rail-controls js-only">
+        <button type="button" class="icon-btn" data-rail-prev aria-label="Anterior">
+          <Icon name="left" />
+        </button>
+        <button type="button" class="icon-btn" data-rail-next aria-label="Siguiente">
+          <Icon name="right" />
+        </button>
+      </div>
+    </div>
+    <ul class="rail-track" role="list" data-rail-track tabindex="0" aria-label="Productos del stand, deslizá para ver más">
+      {
+        standProducts.map((p, i) => (
+          <li class="rail-item">
+            <a class="rail-card" href={waLink(messages.product(p))} target="_blank" rel="noopener" data-open-product={p.id}>
+              <span class="rail-n">0{i + 1}</span>
+              <ProductImage id={p.id} alt="" widths={[200, 300, 420]} sizes="(min-width: 900px) 240px, 52vw" />
+              <span class="rail-name">{p.name}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="rail-progress js-only" aria-hidden="true"><span data-rail-bar></span></div>
+  </div>
+</section>

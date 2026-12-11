@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import { contact } from '../data/contact.ts';
+import { intro } from '../data/info.ts';
+import { messages, waLink } from '../lib/whatsapp.ts';
+---
+
+<footer class="closing" id="contacto" aria-labelledby="closing-title">
+  <div class="closing-inner">
+    <div class="closing-copy">
+      <p class="tag tag--light closing-pill"><span class="tag-mark" aria-hidden="true"></span>{intro.title}</p>
+      <h2 id="closing-title" class="closing-title">
+        <span>¿Tenés</span>
+        <span>otra <em>idea?</em></span>
+      </h2>
+      <div class="closing-lead">
+        {intro.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="btn-row closing-actions">
+        <div class="btn-row-in">
+          <a class="btn btn-lime btn-lg" href={waLink(messages.idea)} target="_blank" rel="noopener" data-magnetic>
+            <Icon name="whatsapp" size={20} /> <span>Contanos tu idea</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#catalogo">
+            <span>Volver al catálogo</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <address class="contact-card">
+      <p class="contact-k">Contacto</p>
+      <p class="contact-name">{contact.person}</p>
+      <ul role="list" class="contact-list">
+        <li>
+          <a href={contact.waShortLink} target="_blank" rel="noopener">
+            <Icon name="phone" size={20} />
+            <span><span class="sr-only">WhatsApp </span>{contact.phoneDisplay}</span>
+          </a>
+        </li>
+        <li>
+          <a href={contact.instagramUrl} target="_blank" rel="noopener">
+            <Icon name="instagram" size={20} />
+            <span><span class="sr-only">Instagram </span>{contact.instagramHandle}</span>
+          </a>
+        </li>
+      </ul>
+    </address>
+  </div>
+  <div class="closing-mark" aria-hidden="true">Proyecto <span>X</span></div>
+  <p class="fine">{contact.brand} · Productos personalizados por unidad y por cantidad.</p>
+</footer>

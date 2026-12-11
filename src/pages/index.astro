@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Intents from '../components/Intents.astro';
+import Catalog from '../components/Catalog.astro';
+import Stand from '../components/Stand.astro';
+import HowWeWork from '../components/HowWeWork.astro';
+import SizeGuide from '../components/SizeGuide.astro';
+import Closing from '../components/Closing.astro';
+import ProductSheet from '../components/ProductSheet.astro';
+import QuoteDialog from '../components/QuoteDialog.astro';
+import Dock from '../components/Dock.astro';
+---
+
+<Base>
+  <a class="skip" href="#catalogo">Saltar al catálogo</a>
+  <Header />
+  <main>
+    <Hero />
+    <Intents />
+    <Catalog />
+    <Stand />
+    <HowWeWork />
+    <SizeGuide />
+  </main>
+  <Closing />
+  <Dock />
+  <ProductSheet />
+  <QuoteDialog />
+  <script>
+    import '../scripts/app.ts';
+  </script>
+</Base>

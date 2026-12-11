@@ -1,0 +1,137 @@
+---
+import ProductImage from './ProductImage.astro';
+import Icon from './Icon.astro';
+import { categories, products } from '../data/catalog.ts';
+import { messages, waLink } from '../lib/whatsapp.ts';
+import { sizeTables } from '../data/sizes.ts';
+
+/** Rango de talles para la tarjeta: «4 a 3XL» (patrón Vistaprint). */
+const sizeRange = (id: string) => {
+  const rows = sizeTables.find((t) => t.id === id)!.rows;
+  return `${rows[0][0]} a ${rows.at(-1)![0]}`;
+};
+const searchText = (p: (typeof products)[number]) =>
+  [p.name, p.mention, categories.find((c) => c.id === p.category)!.name].join(' ');
+---
+
+<section class="catalog" id="catalogo" aria-labelledby="catalog-title">
+  <div class="catalog-intro">
+    <p class="kicker">Catálogo de productos</p>
+    <h2 id="catalog-title" class="catalog-title">
+      <span class="catalog-num" aria-hidden="true">{products.length}</span>
+      <span>Productos para<br /><em>personalizar</em></span>
+    </h2>
+    <p class="catalog-lead">Tocá un producto para ver su ficha y elegir opciones. Con <strong>+</strong> sumás varios a una sola consulta.</p>
+  </div>
+
+  <div class="filters-wrap js-only" data-filters-wrap>
+    <div class="filters" role="group" aria-label="Filtrar el catálogo por familia" data-filters>
+      <span class="filters-ink" aria-hidden="true" data-filter-ink></span>
+      <button type="button" data-filter="todo" aria-pressed="true">
+        Todo <span class="filter-n">{products.length}</span>
+      </button>
+      {
+        categories.map((c) => (
+          <button type="button" data-filter={c.id} aria-pressed="false">
+            {c.short} <span class="filter-n">{products.filter((p) => p.category === c.id).length}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="catalog-body">
+    <div class="catalog-search js-only">
+      <label class="search">
+        <Icon name="search" size={20} />
+        <span class="sr-only">Buscar en el catálogo</span>
+        <input type="search" placeholder="Buscá: mate, gorra, remera…" autocomplete="off" enterkeyhint="search" data-search />
+      </label>
+    </div>
+    <p class="sr-only" aria-live="polite" data-filter-status></p>
+    <div class="search-empty" data-search-empty hidden>
+      <p class="search-empty-title">No encontramos «<span data-search-term></span>» en el catálogo</p>
+      <p>Si hay algún producto que no se encuentre en este catálogo, ¡consultanos!</p>
+      <div class="btn-row">
+        <div class="btn-row-in">
+          <a class="btn btn-lime" href={waLink(messages.idea)} target="_blank" rel="noopener" data-search-wa><Icon name="whatsapp" size={20} /> <span>Consultar por WhatsApp</span></a>
+          <button type="button" class="btn btn-outline" data-search-clear><span>Ver todo el catálogo</span></button>
+        </div>
+      </div>
+    </div>
+    {
+      categories.map((category) => {
+        const list = products.filter((p) => p.category === category.id);
+        return (
+          <section class="family" data-family={category.id} aria-labelledby={`fam-${category.id}`}>
+            <header class="family-head">
+              <h3 class="family-title tag" id={`fam-${category.id}`}>
+                <span class="tag-mark" aria-hidden="true" />
+                {category.name}
+              </h3>
+              <span class="family-count">{list.length} productos</span>
+            </header>
+            <ul class="grid" role="list">
+              {list.map((p, i) => {
+                const table = p.sizeTables?.[0];
+                return (
+                  <li
+                    class:list={['card', { 'card--feature': p.feature }]}
+                    data-product={p.id}
+                    data-search-text={searchText(p)}
+                    style={`--d:${i % 4}; view-transition-name: card-${p.id}`}
+                  >
+                    <div class="card-media">
+                      <ProductImage
+                        id={p.id}
+                        alt=""
+                        widths={[180, 260, 360, 480]}
+                        sizes={
+                          p.feature
+                            ? '(min-width: 1100px) 520px, (min-width: 900px) 46vw, (min-width: 600px) 31vw, 46vw'
+                            : '(min-width: 1100px) 250px, (min-width: 900px) 22vw, (min-width: 600px) 31vw, 46vw'
+                        }
+                      />
+                    </div>
+                    <div class="card-body">
+                      <h4 class="card-name">
+                        <a class="card-link" href={waLink(messages.product(p))} target="_blank" rel="noopener" data-open-product={p.id}>
+                          {p.name}
+                        </a>
+                      </h4>
+                      {p.note && <p class="card-note">{p.note}</p>}
+                      {table && (
+                        <a class="chip-size" href={`#talles-${table}`} data-open-size={table} data-size-product={p.id}>
+                          <Icon name="ruler" size={16} />
+                          <span>Talles {sizeRange(table)}</span>
+                          <span class="sr-only">: guía de talles de {p.name}</span>
+                        </a>
+                      )}
+                    </div>
+                    <div class="card-tools">
+                      <button type="button" class="add js-only" data-add={p.id} aria-label={`Agregar ${p.name} a mi consulta`}>
+                        <Icon name="plus" class="add-plus" size={22} />
+                        <Icon name="check" class="add-check" size={20} />
+                        <span class="add-qty" data-add-qty />
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })
+    }
+
+    <aside class="idea-card" aria-labelledby="idea-title">
+      <div>
+        <h3 id="idea-title">¿No está lo que buscás?</h3>
+        <p>Si hay algún producto que no se encuentre en este catálogo, ¡consultanos!</p>
+      </div>
+      <a class="btn btn-lime" href={waLink(messages.idea)} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={20} /> Contanos tu idea
+      </a>
+    </aside>
+  </div>
+</section>

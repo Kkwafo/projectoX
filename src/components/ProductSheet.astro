@@ -1,0 +1,116 @@
+---
+import Icon from './Icon.astro';
+import PurposeField from './PurposeField.astro';
+import { designOptions } from '../data/info.ts';
+import { contact } from '../data/contact.ts';
+---
+
+<dialog class="sheet sheet--product" id="product-sheet" aria-labelledby="ps-name">
+  <div class="sheet-grip" data-grip aria-hidden="true"><span></span></div>
+  <button type="button" class="icon-btn ps-close" data-close-dialog aria-label="Cerrar ficha">
+    <Icon name="close" />
+  </button>
+  <div class="ps-layout">
+    <div class="ps-media" data-ps-media></div>
+    <div class="ps-main">
+      <div class="sheet-scroll ps-scroll">
+        <p class="ps-cat tag tag--sm"><span class="tag-mark" aria-hidden="true"></span><span data-ps-cat></span></p>
+        <h2 id="ps-name" class="ps-name" data-ps-name></h2>
+        <p class="ps-note" data-ps-note></p>
+
+        <form class="ps-form" data-ps-form novalidate>
+          <section class="ps-step" aria-labelledby="ps-step-1">
+            <h3 class="ps-step-title" id="ps-step-1"><span class="ps-step-n" aria-hidden="true">01</span>Cantidad y talles</h3>
+
+            <fieldset class="field" data-ps-fit-field hidden>
+              <legend class="field-label">Corte</legend>
+              <div class="seg" data-ps-fits></div>
+            </fieldset>
+
+            <fieldset class="field" data-ps-sizes-field hidden>
+              <legend class="field-label">Cantidad por talle <span class="field-opt">(opcional)</span></legend>
+              <button type="button" class="text-link text-link--sm ps-guide" data-ps-guide>
+                <Icon name="ruler" size={16} /> Ver medidas en la guía de talles
+              </button>
+              <div class="size-grid" data-ps-sizes></div>
+              <p class="field-hint field-hint--warn" data-ps-special hidden></p>
+            </fieldset>
+
+            <div class="field" data-ps-sizetext-field hidden>
+              <label class="field-label" for="ps-sizetext">Talles que necesitás <span class="field-opt">(opcional)</span></label>
+              <input class="input" id="ps-sizetext" name="sizeText" maxlength="60" autocomplete="off" placeholder="Ej.: 2 M y 3 L" />
+            </div>
+
+            <fieldset class="field">
+              <legend class="field-label" data-ps-qty-label>Cantidad aproximada</legend>
+              <div class="qty-row">
+                <div class="stepper stepper--lg">
+                  <button type="button" data-ps-step="-1" aria-label="Restar una unidad"><Icon name="minus" size={20} /></button>
+                  <input type="number" name="qty" min="1" max="9999" value="1" inputmode="numeric" aria-label="Cantidad aproximada" data-ps-qty />
+                  <button type="button" data-ps-step="1" aria-label="Sumar una unidad"><Icon name="plus" size={20} /></button>
+                </div>
+                <div class="quick" role="group" aria-label="Cantidades rápidas" data-ps-quicks>
+                  {[10, 25, 50, 100].map((n) => <button type="button" class="chip" data-ps-quick={n}>{n}</button>)}
+                </div>
+              </div>
+              <p class="field-hint" data-ps-qty-hint hidden>La cantidad total sale de la suma de los talles.</p>
+            </fieldset>
+          </section>
+
+          <section class="ps-step" aria-labelledby="ps-step-2">
+            <h3 class="ps-step-title" id="ps-step-2"><span class="ps-step-n" aria-hidden="true">02</span>Diseño y detalles</h3>
+
+            <div class="field" data-ps-color-field hidden>
+              <label class="field-label" for="ps-color">Color que te gustaría <span class="field-opt">(opcional)</span></label>
+              <input class="input" id="ps-color" name="color" maxlength="60" autocomplete="off" placeholder="Ej.: negro" />
+            </div>
+
+            <fieldset class="field">
+              <legend class="field-label">Tu diseño</legend>
+              <div class="seg seg--wrap">
+                <label class="seg-opt"><input type="radio" name="design" value="" checked /><span>A definir</span></label>
+                {
+                  designOptions.map((d) => (
+                    <label class="seg-opt">
+                      <input type="radio" name="design" value={d.id} />
+                      <span>{d.label}</span>
+                    </label>
+                  ))
+                }
+              </div>
+              <p class="field-hint" data-ps-design-hint hidden></p>
+            </fieldset>
+
+            <PurposeField name="purpose" />
+          </section>
+
+          <section class="ps-step" aria-labelledby="ps-step-3">
+            <h3 class="ps-step-title" id="ps-step-3"><span class="ps-step-n" aria-hidden="true">03</span>Revisá y enviá</h3>
+
+            <div class="field">
+              <label class="field-label" for="ps-note">Observación <span class="field-opt">(opcional)</span></label>
+              <textarea class="input" id="ps-note" name="note" rows="2" maxlength="400" placeholder="Fecha en que lo necesitás, ubicación del diseño…"></textarea>
+            </div>
+
+            <div class="preview">
+              <div class="preview-head">
+                <span class="preview-to"><Icon name="whatsapp" size={18} /> Mensaje para {contact.firstName}</span>
+                <span class="preview-pending" data-ps-pending></span>
+              </div>
+              <p class="preview-bubble" data-ps-preview aria-live="polite"></p>
+            </div>
+          </section>
+        </form>
+      </div>
+
+      <div class="ps-actions">
+        <button type="button" class="btn btn-outline" data-ps-add>
+          <Icon name="plus" size={20} /> <span data-ps-add-label>Agregar a mi consulta</span>
+        </button>
+        <a class="btn btn-lime" data-ps-send href="#" target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={20} /> Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</dialog>

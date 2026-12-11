@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import { messages, waLink } from '../lib/whatsapp.ts';
+---
+
+<nav class="dock js-only" aria-label="Accesos rápidos" data-dock>
+  <a class="dock-item" href="#catalogo"><Icon name="grid" size={22} /><span>Catálogo</span></a>
+  <a class="dock-item" href="#talles" data-dock-sizes><Icon name="ruler" size={22} /><span>Talles</span></a>
+  <button type="button" class="dock-item dock-quote" data-open-quote aria-haspopup="dialog">
+    <span class="dock-quote-icon"><Icon name="list" size={22} /><span class="count count--dot" data-quote-count>0</span></span>
+    <span>Mi consulta</span>
+  </button>
+  <a class="dock-item dock-wa" href={waLink(messages.general)} target="_blank" rel="noopener">
+    <Icon name="whatsapp" size={22} /><span>WhatsApp</span>
+  </a>
+</nav>
+
+<div class="toast-region" aria-live="polite" data-toasts></div>

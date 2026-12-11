@@ -1,0 +1,37 @@
+---
+import { Picture } from 'astro:assets';
+
+interface Props {
+  id: string;
+  alt: string;
+  widths: number[];
+  sizes: string;
+  class?: string;
+  eager?: boolean;
+  priority?: boolean;
+}
+
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/products/*.png', { eager: true });
+const { id, alt, widths, sizes, class: className, eager = false, priority = false } = Astro.props;
+const src = images[`../assets/products/${id}.png`]?.default;
+if (!src) throw new Error(`Falta la imagen src/assets/products/${id}.png`);
+
+// Nunca se escala por encima del original: varias fotos del PDF tienen poca resolución.
+const usable = widths.filter((w) => w < src.width);
+const finalWidths = [...usable, src.width];
+---
+
+<Picture
+  src={src}
+  alt={alt}
+  formats={['avif', 'webp']}
+  fallbackFormat="webp"
+  widths={finalWidths}
+  sizes={sizes}
+  quality={80}
+  class={className}
+  pictureAttributes={{ 'data-pic': id }}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : 'auto'}
+  decoding={eager ? 'sync' : 'async'}
+/>

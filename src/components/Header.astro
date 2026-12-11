@@ -1,0 +1,102 @@
+---
+import Icon from './Icon.astro';
+import ProductImage from './ProductImage.astro';
+import { categories, products } from '../data/catalog.ts';
+import { contact } from '../data/contact.ts';
+import { messages, waLink } from '../lib/whatsapp.ts';
+
+const links = [
+  { href: '#catalogo', label: 'Catálogo', hint: products.length + ' productos para personalizar', img: 'remera-algodon' },
+  { href: '#stand', label: 'Stand creativo', hint: 'Personalización en tu evento', img: 'gorra-trucker' },
+  { href: '#como-pedir', label: 'Cómo pedir', hint: 'Pasos y aclaraciones', img: 'taza' },
+  { href: '#talles', label: 'Talles', hint: 'Algodón, chombas y oversize', img: 'chomba' },
+  { href: '#contacto', label: 'Contacto', hint: 'WhatsApp e Instagram', img: 'mate' },
+];
+---
+
+<header class="site-header" data-header>
+  <a class="wordmark" href="#inicio" aria-label="Proyecto X, inicio">
+    <span>Proyecto</span><span class="wordmark-x" aria-hidden="true">X</span>
+  </a>
+  <nav class="desk-nav" aria-label="Principal">
+    {links.map((l) => <a href={l.href} data-nav>{l.label}</a>)}
+  </nav>
+  <div class="header-actions">
+    <button type="button" class="quote-toggle js-only" data-open-quote aria-haspopup="dialog">
+      <Icon name="list" size={20} />
+      <span class="quote-toggle-label">Mi consulta</span>
+      <span class="count" data-quote-count>0</span>
+    </button>
+    <button type="button" class="menu-toggle js-only" data-open-menu aria-haspopup="dialog" aria-label="Abrir menú">
+      <Icon name="menu" />
+    </button>
+  </div>
+</header>
+
+<dialog class="menu" id="menu-dialog" aria-label="Menú">
+  <div class="menu-glow" aria-hidden="true"></div>
+  <div class="menu-top">
+    <span class="wordmark" aria-hidden="true"><span>Proyecto</span><span class="wordmark-x">X</span></span>
+    <button type="button" class="icon-btn icon-btn--light menu-close" data-close-dialog aria-label="Cerrar menú">
+      <Icon name="close" />
+    </button>
+  </div>
+
+  <div class="menu-body">
+    <form class="menu-search" role="search" data-menu-search>
+      <Icon name="search" size={20} />
+      <label class="sr-only" for="menu-search-input">Buscar un producto</label>
+      <input id="menu-search-input" type="search" placeholder="Buscá un producto" autocomplete="off" enterkeyhint="search" />
+      <button type="submit" class="menu-search-go" aria-label="Buscar"><Icon name="arrow" size={18} /></button>
+    </form>
+
+    <div class="menu-fams" role="group" aria-label="Ir a una familia del catálogo">
+      {
+        categories.map((c, i) => (
+          <button type="button" class="menu-fam" data-menu-filter={c.id} style={`--i:${i}`}>
+            {c.short}
+            <span class="menu-fam-n">{products.filter((p) => p.category === c.id).length}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <nav aria-label="Menú principal">
+      <ol class="menu-links" role="list">
+        {
+          links.map((l, i) => (
+            <li style={`--i:${i}`}>
+              <a href={l.href} data-menu-link>
+                <span class="menu-n">0{i + 1}</span>
+                <span class="menu-text">
+                  <span class="menu-here">Estás acá</span>
+                  <span class="menu-label">{l.label}</span>
+                  <span class="menu-hint">{l.hint}</span>
+                </span>
+                <span class="menu-thumb" aria-hidden="true">
+                  <ProductImage id={l.img} alt="" widths={[96, 144]} sizes="48px" />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+  </div>
+
+  <div class="menu-foot">
+    <div class="btn-row">
+      <div class="btn-row-in">
+        <button type="button" class="btn btn-outline-light" data-menu-quote>
+          <span>Mi consulta (<span data-quote-count>0</span>)</span>
+        </button>
+        <a class="btn btn-lime" href={waLink(messages.general)} target="_blank" rel="noopener">
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+    <p class="menu-contact">
+      {contact.person} · <a href={contact.instagramUrl} target="_blank" rel="noopener">{contact.instagramHandle}</a>
+    </p>
+  </div>
+</dialog>

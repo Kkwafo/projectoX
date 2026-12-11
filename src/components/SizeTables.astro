@@ -1,0 +1,86 @@
+---
+import Icon from './Icon.astro';
+import { products } from '../data/catalog.ts';
+import { sizeTables, specialSizes, specialSizeNote } from '../data/sizes.ts';
+
+interface Props {
+  /** Prefijo de IDs, para poder repetir las tablas dentro del diálogo. */
+  prefix: string;
+  /** Muestra los productos a los que aplica cada tabla. */
+  appliesTo?: boolean;
+}
+const { prefix, appliesTo = false } = Astro.props;
+const special = new Set<string>(specialSizes);
+const usedBy = (id: string) => products.filter((p) => p.sizeTables?.includes(id as never));
+---
+
+<div class="sizes" data-sizes>
+  <div class="sizes-tabs js-only" role="tablist" aria-label="Tablas de talles">
+    {
+      sizeTables.map((t, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`${prefix}tab-${t.id}`}
+          aria-controls={`${prefix}${t.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          data-size-tab={t.id}
+        >
+          {t.short}
+        </button>
+      ))
+    }
+  </div>
+  <div class="sizes-panes" data-size-panes>
+    {
+      sizeTables.map((t) => (
+        <div class="size-pane" id={`${prefix}${t.id}`} role="tabpanel" aria-labelledby={`${prefix}tab-${t.id}`} data-size-pane={t.id} tabindex="-1">
+          <h3 class="size-title">
+            <span class="tag-mark" aria-hidden="true" />
+            Medidas {t.title.toLowerCase()}
+          </h3>
+          {appliesTo && (
+            <p class="size-applies">
+              Aplica a:{' '}
+              {usedBy(t.id).map((p, i) => (
+                <>
+                  {i > 0 && ' · '}
+                  <a href="#catalogo" data-open-product={p.id}>
+                    {p.name}
+                    {t.id === 'oversize' ? ' (corte oversize)' : ''}
+                  </a>
+                </>
+              ))}
+            </p>
+          )}
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">Medidas {t.title.toLowerCase()}: largo y ancho en centímetros</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Talle</th>
+                  <th scope="col">Largo (cm)</th>
+                  <th scope="col">Ancho (cm)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {t.rows.map(([size, length, width]) => (
+                  <tr data-size-row={size} class:list={{ 'is-special': special.has(size) }}>
+                    <th scope="row">
+                      {size}
+                      {special.has(size) && <span class="special-tag">especial</span>}
+                    </th>
+                    <td>{length}</td>
+                    <td>{width}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <p class="sizes-note"><strong>Talles especiales.</strong> {specialSizeNote}</p>
+</div>

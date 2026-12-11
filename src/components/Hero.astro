@@ -1,0 +1,103 @@
+---
+import ProductImage from './ProductImage.astro';
+import Icon from './Icon.astro';
+import { messages, waLink } from '../lib/whatsapp.ts';
+
+const ticker = ['Remeras', 'Buzos', 'Gorras', 'Tazas', 'Mates', 'Tote bags', 'Stickers', 'Banderas', 'Almohadones', 'Bandas de egresados'];
+---
+
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="eyebrow tag tag--light"><span class="tag-mark" aria-hidden="true"></span>Leemos tus ideas</p>
+    <h1 id="hero-title" class="hero-title">
+      <span class="line"><span>Tu idea,</span></span>
+      <span class="line"><span>hecha</span></span>
+      <span class="line line-accent"><span>producto.</span></span>
+    </h1>
+    <p class="hero-lead">Productos personalizados <strong>por unidad y por cantidad</strong>.</p>
+    <div class="hero-actions btn-row">
+      <div class="btn-row-in">
+        <a class="btn btn-lime btn-lg" href="#catalogo" data-magnetic>
+          <span>Ver catálogo</span> <Icon name="arrow" size={20} />
+        </a>
+        <a class="btn btn-ghost btn-lg" href={waLink(messages.general)} target="_blank" rel="noopener" data-magnetic>
+          <Icon name="whatsapp" size={20} /> <span>Consultar por WhatsApp</span>
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#stand" data-magnetic>
+          <Icon name="sparkle" size={20} /> <span>Stand para eventos</span>
+        </a>
+      </div>
+    </div>
+    <ul class="hero-facts" role="list">
+      <li>Desde <strong>1 unidad</strong></li>
+      <li><strong>2 propuestas</strong> de diseño</li>
+      <li>Stand para <strong>eventos</strong></li>
+    </ul>
+  </div>
+
+  <div class="hero-stage" data-hero-stage>
+    <!-- Sello decorativo: no es un botón. -->
+    <svg class="hero-seal" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><path id="seal-path" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" /></defs>
+      <circle cx="60" cy="60" r="58" class="seal-bg" />
+      <g class="seal-ring">
+        <text><textPath href="#seal-path" textLength="276">POR UNIDAD ✦ POR CANTIDAD ✦ A TU MEDIDA ✦</textPath></text>
+      </g>
+      <text x="60" y="61" class="seal-x" text-anchor="middle" dominant-baseline="central">X</text>
+    </svg>
+    <div class="cut cut-remera" data-depth="0.6">
+      <span class="callout callout--remera" aria-hidden="true"><span class="callout-dot"></span><span class="callout-label">Tu diseño acá</span></span>
+      <ProductImage
+        id="remera-algodon"
+        alt="Remera de algodón blanca con espacio para tu diseño"
+        widths={[280, 420, 560]}
+        sizes="(min-width: 900px) 30vw, 58vw"
+        eager
+        priority
+      />
+    </div>
+    <div class="cut cut-tote" data-depth="1">
+      <ProductImage
+        id="tote-bag"
+        alt="Tote bag de lienzo personalizable"
+        widths={[160, 240, 360]}
+        sizes="(min-width: 900px) 15vw, 30vw"
+        eager
+      />
+    </div>
+    <div class="cut cut-mate" data-depth="1.4">
+      <span class="callout callout--mate" aria-hidden="true"><span class="callout-dot"></span><span class="callout-label">Tu logo</span></span>
+      <ProductImage id="mate" alt="Mate negro con logo" widths={[140, 200]} sizes="(min-width: 900px) 11vw, 24vw" eager />
+    </div>
+    <div class="cut cut-gorra" data-depth="0.9">
+      <ProductImage
+        id="gorra-trucker"
+        alt="Gorra trucker con logo"
+        widths={[180, 280, 400]}
+        sizes="(min-width: 900px) 14vw, 1px"
+      />
+    </div>
+    <span class="spark spark-2" aria-hidden="true"><Icon name="sparkle" size={18} /></span>
+    <span class="spark spark-3" aria-hidden="true"><Icon name="sparkle" size={22} /></span>
+  </div>
+</section>
+
+<div class="ticker-wrap" aria-hidden="true">
+<div class="ticker">
+  <div class="ticker-track">
+    {
+      [0, 1].map(() => (
+        <span class="ticker-group">
+          {ticker.map((t) => (
+            <span class="ticker-item">
+              {t}
+              <Icon name="sparkle" size={18} />
+            </span>
+          ))}
+        </span>
+      ))
+    }
+  </div>
+</div>
+</div>

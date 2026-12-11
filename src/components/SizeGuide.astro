@@ -1,0 +1,31 @@
+---
+import SizeTables from './SizeTables.astro';
+import Icon from './Icon.astro';
+---
+
+<section class="size-guide" id="talles" aria-labelledby="talles-title">
+  <div class="size-guide-inner">
+    <header class="section-head section-head--row">
+      <div>
+        <p class="kicker kicker--dark">Medidas en centímetros</p>
+        <h2 id="talles-title" class="section-title section-title--dark">Guía de <em>talles</em></h2>
+      </div>
+      <p class="section-aside">Elegí la tabla y compará largo y ancho. Desde cada ficha podés abrirla y marcar los talles que necesitás.</p>
+    </header>
+    <SizeTables prefix="talles-" appliesTo />
+  </div>
+</section>
+
+<dialog class="sheet sheet--sizes" id="size-dialog" aria-labelledby="size-dialog-title">
+  <div class="sheet-grip" data-grip aria-hidden="true"><span></span></div>
+  <div class="sheet-head">
+    <h2 id="size-dialog-title" class="sheet-title">Guía de talles</h2>
+    <button type="button" class="icon-btn" data-close-dialog aria-label="Cerrar guía de talles">
+      <Icon name="close" />
+    </button>
+  </div>
+  <div class="sheet-scroll">
+    <p class="sheet-sub" data-size-context>Medidas en centímetros.</p>
+    <SizeTables prefix="dlg-talles-" />
+  </div>
+</dialog>

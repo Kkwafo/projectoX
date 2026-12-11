@@ -1,0 +1,23 @@
+---
+import { purposes } from '../lib/quote.ts';
+
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+---
+
+<fieldset class="field">
+  <legend class="field-label">Es para <span class="field-opt">(opcional)</span></legend>
+  <div class="seg" data-purpose-group>
+    <label class="seg-opt"><input type="radio" name={name} value="" checked /><span>Sin indicar</span></label>
+    {
+      purposes.map((p) => (
+        <label class="seg-opt">
+          <input type="radio" name={name} value={p.id} />
+          <span>{p.label}</span>
+        </label>
+      ))
+    }
+  </div>
+</fieldset>
